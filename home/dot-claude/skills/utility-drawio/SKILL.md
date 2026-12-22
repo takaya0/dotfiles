@@ -154,8 +154,8 @@ Every diagram must have this structure:
 | `dashed=1`                         | 0 or 1        | Dashed lines           |
 | `swimlane`                         | style keyword | Swimlane containers    |
 
-## CRITICAL: XML well-formedness
+## XML well-formedness
 
-- **NEVER use double hyphens (`--`) inside XML comments.** `--` is illegal inside `<!-- -->` per the XML spec and causes parse errors. Use single hyphens or rephrase.
+- Don't use double hyphens (`--`) inside XML comments: `--` is illegal inside `<!-- -->` per the XML spec and causes parse errors. Use single hyphens or rephrase.
 - Escape special characters in attribute values: `&amp;`, `&lt;`, `&gt;`, `&quot;`
 - Always use unique `id` values for each `mxCell`

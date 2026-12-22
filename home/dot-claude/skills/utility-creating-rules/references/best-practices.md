@@ -94,7 +94,8 @@
 
 ```markdown
 ---
-paths: src/api/**/*.ts
+paths:
+  - "src/api/**/*.ts"
 ---
 
 # API開発ルール
@@ -106,7 +107,8 @@ paths: src/api/**/*.ts
 
 ```markdown
 ---
-paths: **/*.test.{ts,tsx}
+paths:
+  - "**/*.test.{ts,tsx}"
 ---
 
 # テストファイルルール
@@ -118,7 +120,8 @@ paths: **/*.test.{ts,tsx}
 
 ```markdown
 ---
-paths: src/components/**/*.tsx
+paths:
+  - "src/components/**/*.tsx"
 ---
 
 # Reactコンポーネントルール
