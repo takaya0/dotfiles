@@ -69,7 +69,7 @@ cat /tmp/codex/<slug>.prompt.md | codex exec --skip-git-repo-check --sandbox rea
 
 ### 2-1. reasoning effort の使い分け
 
-`~/.codex/config.toml` の `model_reasoning_effort` がグローバル既定として効くため、**明示しないとその値（現状 `xhigh`）を継承して極端に遅くなる**。スキル経由の呼び出しでは常に明示すること。`-c` はインボケーション単位の上書きなので、対話モード（ユーザーが `! codex` で直接叩く運用）の設定には影響しない。
+`~/.codex/config.toml` の `model_reasoning_effort` がグローバル既定として効くため、**明示しないとその値を継承し、`xhigh` 以上だと極端に遅くなる**。スキル経由の呼び出しでは常に明示すること。`-c` はインボケーション単位の上書きなので、対話モード（ユーザーが `! codex` で直接叩く運用）の設定には影響しない。
 
 | effort | 使う場面 |
 |------|------|
@@ -101,7 +101,7 @@ cat /tmp/codex/<slug>.prompt.md | codex exec --skip-git-repo-check --sandbox rea
 **`codex review` は `-C` / `--sandbox` / `--skip-git-repo-check` を受け付けない**（付けると `error: unexpected argument` で起動失敗する）。そのため:
 
 - **作業ディレクトリ**: 対象リポジトリ内で実行する（別ディレクトリを明示したい場合は後述の `codex exec ... review` 形式）
-- **サンドボックス**: `--sandbox` が使えないため、放置すると `config.toml` の `sandbox_mode`（現状 `workspace-write` + ネットワーク有効）を継承してしまう。レビュー用途では **`-c 'sandbox_mode="read-only"'` で明示的に読み取り専用に落とす**
+- **サンドボックス**: `--sandbox` が使えないため、放置すると `config.toml` の `sandbox_mode` を継承し、書き込みやネットワークが許可されたまま動くことがある。レビュー用途では **`-c 'sandbox_mode="read-only"'` で明示的に読み取り専用に落とす**
 
 ```bash
 # ステージされた変更をレビュー
@@ -247,11 +247,11 @@ codex login
 
 ### 症状: レビューが極端に遅い / タイムアウト
 
-1. **`-c 'model_reasoning_effort=...'` が付いているか確認**。未指定だと `~/.codex/config.toml` の設定（現状 `xhigh`）を継承して非常に遅くなる。これが最頻の原因
+1. **`-c 'model_reasoning_effort=...'` が付いているか確認**。未指定だと `~/.codex/config.toml` の設定を継承し、`xhigh` 以上だと非常に遅くなる。これが最頻の原因
 2. effort を `medium` に下げて再実行
 3. プロンプトを簡潔にして再実行
 4. `--model` を軽量モデルに変更
-5. バックグラウンドのタイムアウトを延長（Bash ツールなら `timeout: 600000` まで指定可）
+5. バックグラウンドのタイムアウトを延長（`run_in_background: true` の `timeout`。`600000` は foreground の上限で、バックグラウンドの既定値と上限は Bash ツールの説明に従う）
 
 ### 実効 reasoning effort の確認方法
 
