@@ -4,6 +4,7 @@ paths:
   - "**/*_test.go"
   - "**/*.rs"
   - "**/*.test.ts"
+  - "**/*.test.tsx"
   - "**/*.spec.ts"
 ---
 
@@ -183,4 +184,3 @@ AAA パターンと契約プログラミングの対応関係:
 ## 参照
 
 - 言語別テスト命名規則: `references/test-naming.md`
-- テストダブル（スタブ/モック/フェイク）: `references/test-doubles.md`
