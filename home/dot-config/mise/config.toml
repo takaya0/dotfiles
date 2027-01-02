@@ -1,4 +1,4 @@
-min_version = "2026.12.23"
+min_version = "2027.1.1"
 
 [tools]
 bun = "1.5.0"
